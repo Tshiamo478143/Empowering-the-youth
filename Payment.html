@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Payment - Empowering the Nation</title>
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d3748;
+            --accent-orange: #0199ff;
+            --accent-green: #38a169;
+            --text-light: #ffffff;
+            --text-dark: #ffffff;
+            --text-gray: #cccccc;
+            --discount-red: #e53e3e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: #000000;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .nav {
+            background: var(--secondary-blue);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent-orange);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .course-selection {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+        }
+
+        .payment-summary {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+        }
+
+        .section-title {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--accent-orange);
+            padding-bottom: 0.5rem;
+        }
+
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-item {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-info h4 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .course-price {
+            color: var(--accent-orange);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .remove-course {
+            background: var(--discount-red);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .remove-course:hover {
+            background: #c53030;
+        }
+
+        .add-course-section {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #444;
+        }
+
+        .course-select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #1a1a1a;
+            color: var(--text-light);
+            border: 2px solid #444;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .add-course-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .add-course-btn:hover {
+            background: #2f855a;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #444;
+        }
+
+        .summary-label {
+            color: var(--text-gray);
+        }
+
+        .summary-value {
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .discount-item {
+            color: var(--accent-green);
+        }
+
+        .total-item {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #444;
+        }
+
+        .payment-form {
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            background: #2d2d2d;
+            color: var(--text-light);
+            border: 2px solid #444;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        .payment-btn {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .payment-btn:hover {
+            background: #0178cc;
+        }
+
+        .payment-btn:disabled {
+            background: #718096;
+            cursor: not-allowed;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--text-gray);
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        .discount-info {
+            background: #2d2d2d;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .discount-info h4 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .discount-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .nav-button {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-button:hover {
+            background: var(--secondary-blue);
+        }
+
+        .footer {
+            background: var(--primary-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <div class="logo-text">
+                    <span class="logo-main">EMPOWER</span>
+                    <span class="logo-subtitle">Empowering the nation</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="Home_page.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="short_courses.html" class="nav-link">Short Courses</a>
+            <a href="six_month_courses.html" class="nav-link">Six Month Courses</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="payment.html" class="nav-link">Payment</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1 class="page-title">Course Payment</h1>
+        <p class="page-subtitle">Add multiple courses to your cart and save with our bundle discounts</p>
+
+        <div class="payment-grid">
+            <!-- Course Selection Section -->
+            <div class="course-selection">
+                <h2 class="section-title">Select Courses</h2>
+                
+                <div class="discount-info">
+                    <h4>💰 Bundle Discounts</h4>
+                    <p>Get 5% off when you enroll in 2 courses, 10% off for 3 courses, and 15% off for more than 3 courses. No discount for single courses.</p>
+                </div>
+                
+                <div class="add-course-section">
+                    <select class="course-select" id="courseSelect">
+                        <option value="">Select a course to add</option>
+                        <option value="child_minding" data-price="750">Child Minding - R750</option>
+                        <option value="cooking" data-price="750">Cooking - R750</option>
+                        <option value="garden_maintenance" data-price="750">Garden Maintenance - R750</option>
+                        <option value="first_aid" data-price="1500">First Aid - R1500</option>
+                        <option value="sewing" data-price="1500">Sewing - R1500</option>
+                        <option value="land_scaping" data-price="1500">Land Scaping - R1500</option>
+                        <option value="life_skills" data-price="1500">Life Skills - R1500</option>
+                    </select>
+                    <button class="add-course-btn" id="addCourseBtn">Add Course to Cart</button>
+                </div>
+                
+                <div class="course-list" id="courseList">
+                    <!-- Courses will be added here dynamically -->
+                    <div class="empty-cart">Your cart is empty. Add courses to get started.</div>
+                </div>
+            </div>
+
+            <!-- Payment Summary Section -->
+            <div class="payment-summary">
+                <h2 class="section-title">Payment Summary</h2>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Number of Courses:</span>
+                    <span class="summary-value" id="courseCount">0</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Subtotal:</span>
+                    <span class="summary-value" id="subtotal">R 0</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Discount Applied:</span>
+                    <span class="summary-value discount-item" id="discount">0% (R 0)</span>
+                </div>
+                
+                <div class="summary-item total-item">
+                    <span class="summary-label">Total Amount:</span>
+                    <span class="summary-value" id="total">R 0</span>
+                </div>
+                
+                <div class="payment-form">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-light);">Payment Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <button class="payment-btn" id="paymentBtn" disabled>Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <a href="six_month_courses.html" class="nav-button">← Back to Courses</a>
+            <a href="Home_page.html" class="nav-button">Back to Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Empowering the Nation. All rights reserved.</p>
+        <p>Johannesburg, South Africa</p>
+    </footer>
+
+    <script>
+        // Course data with updated prices
+        const courses = {
+            'child_minding': { name: 'Child Minding', price: 750 },
+            'cooking': { name: 'Cooking', price: 750 },
+            'garden_maintenance': { name: 'Garden Maintenance', price: 750 },
+            'first_aid': { name: 'First Aid', price: 1500 },
+            'sewing': { name: 'Sewing', price: 1500 },
+            'land_scaping': { name: 'Land Scaping', price: 1500 },
+            'life_skills': { name: 'Life Skills', price: 1500 }
+        };
+
+        // Cart to store selected courses
+        let cart = [];
+
+        // DOM elements
+        const courseSelect = document.getElementById('courseSelect');
+        const addCourseBtn = document.getElementById('addCourseBtn');
+        const courseList = document.getElementById('courseList');
+        const courseCount = document.getElementById('courseCount');
+        const subtotalElem = document.getElementById('subtotal');
+        const discountElem = document.getElementById('discount');
+        const totalElem = document.getElementById('total');
+        const paymentBtn = document.getElementById('paymentBtn');
+
+        // Add course to cart
+        addCourseBtn.addEventListener('click', function() {
+            const selectedValue = courseSelect.value;
+            
+            if (!selectedValue) {
+                alert('Please select a course first.');
+                return;
+            }
+            
+            // Check if course is already in cart
+            if (cart.some(item => item.id === selectedValue)) {
+                alert('This course is already in your cart.');
+                return;
+            }
+            
+            // Add course to cart
+            const course = courses[selectedValue];
+            cart.push({
+                id: selectedValue,
+                name: course.name,
+                price: course.price
+            });
+            
+            // Update UI
+            updateCartDisplay();
+            updatePaymentSummary();
+            
+            // Reset select
+            courseSelect.value = '';
+        });
+
+        // Remove course from cart
+        function removeCourse(courseId) {
+            cart = cart.filter(item => item.id !== courseId);
+            updateCartDisplay();
+            updatePaymentSummary();
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                courseList.innerHTML = '<div class="empty-cart">Your cart is empty. Add courses to get started.</div>';
+                return;
+            }
+            
+            courseList.innerHTML = '';
+            
+            cart.forEach(course => {
+                const courseItem = document.createElement('div');
+                courseItem.className = 'course-item';
+                courseItem.innerHTML = `
+                    <div class="course-info">
+                        <h4>${course.name}</h4>
+                        <p>${getCourseDuration(course.id)}</p>
+                    </div>
+                    <div class="course-actions">
+                        <span class="course-price">R ${course.price}</span>
+                        <button class="remove-course" onclick="removeCourse('${course.id}')">Remove</button>
+                    </div>
+                `;
+                courseList.appendChild(courseItem);
+            });
+        }
+
+        // Get course duration based on course ID
+        function getCourseDuration(courseId) {
+            const shortCourses = ['child_minding', 'cooking', 'garden_maintenance'];
+            const longCourses = ['first_aid', 'sewing', 'land_scaping', 'life_skills'];
+            
+            if (shortCourses.includes(courseId)) {
+                return 'Short Course (6 Weeks)';
+            } else if (longCourses.includes(courseId)) {
+                return '6-Month Course';
+            }
+            
+            return 'Course';
+        }
+
+        // Update payment summary
+        function updatePaymentSummary() {
+            const courseCountValue = cart.length;
+            const subtotal = cart.reduce((sum, course) => sum + course.price, 0);
+            
+            // Calculate discount based on number of courses
+            let discountRate = 0;
+            if (courseCountValue === 2) {
+                discountRate = 0.05; // 5% discount for 2 courses
+            } else if (courseCountValue === 3) {
+                discountRate = 0.10; // 10% discount for 3 courses
+            } else if (courseCountValue > 3) {
+                discountRate = 0.15; // 15% discount for more than 3 courses
+            }
+            
+            const discountAmount = subtotal * discountRate;
+            const total = subtotal - discountAmount;
+            
+            // Update UI
+            courseCount.textContent = courseCountValue;
+            subtotalElem.textContent = `R ${subtotal}`;
+            discountElem.textContent = `${discountRate * 100}% (R ${Math.round(discountAmount)})`;
+            totalElem.textContent = `R ${Math.round(total)}`;
+            
+            // Enable/disable payment button
+            paymentBtn.disabled = courseCountValue === 0;
+        }
+
+        // Handle payment
+        paymentBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('Please add at least one course to proceed with payment.');
+                return;
+            }
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!fullName || !email || !phone) {
+                alert('Please fill in all payment details.');
+                return;
+            }
+            
+            // In a real application, you would process payment here
+            // For now, we'll just show a success message
+            const courseCountValue = cart.length;
+            const subtotal = cart.reduce((sum, course) => sum + course.price, 0);
+            
+            // Calculate discount based on number of courses
+            let discountRate = 0;
+            if (courseCountValue === 2) {
+                discountRate = 0.05;
+            } else if (courseCountValue === 3) {
+                discountRate = 0.10;
+            } else if (courseCountValue > 3) {
+                discountRate = 0.15;
+            }
+            
+            const discountAmount = subtotal * discountRate;
+            const total = subtotal - discountAmount;
+            
+            alert(`Payment Successful!\n\nYou have enrolled in ${courseCountValue} course(s).\nSubtotal: R ${subtotal}\nDiscount: R ${Math.round(discountAmount)}\nTotal: R ${Math.round(total)}\n\nA confirmation email has been sent to ${email}`);
+            
+            // Reset cart and form
+            cart = [];
+            updateCartDisplay();
+            updatePaymentSummary();
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+        });
+
+        // Initialize
+        updateCartDisplay();
+        updatePaymentSummary();
+    </script>
+</body>
+</html>

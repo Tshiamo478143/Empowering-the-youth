@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Aid Course - Empowering the Nation</title>
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d3748;
+            --accent-orange: #0199ff;
+            --accent-green: #38a169;
+            --text-light: #ffffff;
+            --text-dark: #ffffff;
+            --text-gray: #cccccc;
+            --discount-red: #e53e3e;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-light); 
+            background-color: #000000; 
+        }
+        
+        .header { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); 
+            color: var(--text-light); 
+            padding: 2rem 0; 
+            text-align: center; 
+        }
+        
+        .nav { 
+            background: var(--secondary-blue); 
+            padding: 1rem 0; 
+        }
+        
+        .nav-container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: center; 
+            gap: 3rem; 
+            padding: 0 2rem; 
+        }
+        
+        .nav-link { 
+            color: var(--text-light); 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 1.1rem; 
+            padding: 0.5rem 1rem; 
+            border-radius: 5px; 
+            transition: background-color 0.3s; 
+        }
+        
+        .nav-link:hover { 
+            background-color: var(--accent-orange); 
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 2rem; 
+        }
+        
+        .course-header { 
+            background: #1a1a1a; 
+            padding: 2rem; 
+            border-radius: 10px; 
+            margin-bottom: 2rem; 
+            text-align: center; 
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+        }
+        
+        .course-title { 
+            color: var(--text-light); 
+            margin-bottom: 1rem; 
+        }
+        
+        .course-meta { 
+            display: flex; 
+            justify-content: center; 
+            gap: 2rem; 
+            margin-bottom: 1rem; 
+        }
+        
+        .meta-item { 
+            background: var(--primary-blue); 
+            color: white; 
+            padding: 0.5rem 1rem; 
+            border-radius: 20px; 
+            font-size: 0.9rem; 
+            font-weight: bold; 
+        }
+        
+        .course-content { 
+            background: #1a1a1a; 
+            padding: 2rem; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1); 
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+        }
+        
+        .content-section { 
+            margin-bottom: 2rem; 
+        }
+        
+        .content-section h3 { 
+            color: var(--text-light); 
+            margin-bottom: 1rem; 
+        }
+        
+        .content-section ul { 
+            list-style-position: inside; 
+            margin-left: 1rem; 
+        }
+        
+        .content-section li { 
+            margin-bottom: 0.5rem; 
+            color: var(--text-gray); 
+        }
+        
+        .navigation-buttons { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 2rem; 
+        }
+        
+        .nav-button { 
+            background: var(--primary-blue); 
+            color: white; 
+            padding: 0.8rem 1.5rem; 
+            border-radius: 5px; 
+            text-decoration: none; 
+            transition: background-color 0.3s; 
+        }
+        
+        .nav-button:hover { 
+            background: var(--secondary-blue); 
+        }
+        
+        .footer { 
+            background: var(--primary-blue); 
+            color: var(--text-light); 
+            text-align: center; 
+            padding: 2rem 0; 
+            margin-top: 3rem; 
+        }
+
+        /* Pricing Section Dark Theme */
+        .pricing-section {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .pricing-card {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .pricing-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .price-original {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            text-decoration: line-through;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-discounted {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .discount-badge {
+            background: var(--discount-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .discount-conditions {
+            text-align: left;
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #444;
+        }
+
+        .discount-conditions h4 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .discount-conditions ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .discount-conditions li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .enroll-button {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .enroll-button:hover {
+            background: #0178cc;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { 
+                flex-direction: column; 
+                gap: 1rem; 
+                text-align: center; 
+            }
+            
+            .container { 
+                padding: 1rem; 
+            }
+            
+            .course-meta { 
+                flex-direction: column; 
+                gap: 1rem; 
+            }
+            
+            .navigation-buttons { 
+                flex-direction: column; 
+                gap: 1rem; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+       <div class="logo-container">
+    <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+            <span class="logo-main">EMPOWER</span>
+            <span class="logo-subtitle">Empowering the nation</span>
+        </div>
+    </div>
+</div>
+
+<style>
+.logo-container {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #000000, #111111);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.553);
+    border: 1px solid #333333;
+}
+
+.logo-icon {
+    font-size: 3rem;
+    background: #0199ff;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(1, 153, 255, 0.3);
+}
+
+.logo-text {
+    text-align: left;
+}
+
+.logo-main {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    display: block;
+    font-size: 1rem;
+    color: #e2e8f0;
+    margin-top: 0.5rem;
+}
+
+</style>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="Home_page.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="short_courses.html" class="nav-link">Short Courses</a>
+            <a href="six_month_courses.html" class="nav-link">Six Month Courses</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="payment.html" class="nav-link">Payment</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="course-header">
+            <h1 class="course-title">First Aid Course</h1>
+            <div class="course-meta">
+                <span class="meta-item">6 Months</span>
+                <span class="meta-item">Comprehensive Training</span>
+                <span class="meta-item">Certified Program</span>
+            </div>
+            <p>Comprehensive emergency response and life-saving skills training</p>
+        </div>
+        
+        <!-- Pricing & Discount Section -->
+        <div class="pricing-section">
+            <div class="pricing-card">
+                <h3>Course Pricing</h3>
+                <div class="price-original">R 2,500</div>
+                <div class="price-discounted">R 1,500</div>
+                <div class="discount-badge">40% OFF</div>
+                
+            </div>
+        </div>
+
+        <div class="course-content">
+            <div class="content-section">
+                <h3>Course Overview</h3>
+                <p>This comprehensive first aid course provides you with essential life-saving skills and emergency response training. Learn to handle medical emergencies confidently and professionally in various settings.</p>
+            </div>
+
+            <div class="content-section">
+                <h3>What You'll Learn</h3>
+                <ul>
+                    <li>CPR and resuscitation techniques</li>
+                    <li>Emergency response procedures</li>
+                    <li>Wound care and bandaging</li>
+                    <li>Fracture and sprain management</li>
+                    <li>Emergency childbirth procedures</li>
+                    <li>Poisoning and overdose response</li>
+                    <li>Emergency equipment operation</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>Career Opportunities</h3>
+                <ul>
+                    <li>Certified First Aid Responder</li>
+                    <li>Workplace Safety Officer</li>
+                    <li>Community Health Worker</li>
+                    <li>Event Medical Staff</li>
+                    <li>First Aid Trainer</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>Certification</h3>
+                <ul>
+                    <li>Level 3 First Aid Certification</li>
+                    <li>CPR and AED Certification</li>
+                    <li>Emergency Response Certificate</li>
+                    <li>Workplace Safety Compliance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <a href="six_month_courses.html" class="nav-button">← Back to Six Month Courses</a>
+            <a href="Home_page.html" class="nav-button">Back to Home</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Empowering the Nation. All rights reserved.</p>
+        <p>Johannesburg, South Africa</p>
+    </footer>
+
+    <script>
+        function applyDiscount() {
+            const conditions = [
+                "Early registration (before course start date)",
+                "Group registration (3+ people)", 
+                "Referral from previous student",
+                "Payment in full upfront"
+            ];
+            
+            let metConditions = [];
+            
+            conditions.forEach(condition => {
+                if (confirm(`Do you meet this condition?\n"${condition}"`)) {
+                    metConditions.push(condition);
+                }
+            });
+            
+            if (metConditions.length >= 2) {
+                alert(`🎉 Discount Applied!\n\nYou qualify for the discounted price of R 1,500!\n\nMet conditions:\n${metConditions.join('\n')}\n\nProceeding to enrollment...`);
+                window.location.href = 'enrollment.html?course=first_aid&discount=true';
+            } else {
+                alert(`❌ Discount Not Available\n\nYou need to meet at least 2 conditions for the discount.\nYou only met ${metConditions.length} condition(s).\n\nRegular price: R 2,500`);
+                window.location.href = 'enrollment.html?course=first_aid&discount=false';
+            }
+        }
+    </script>
+</body>
+</html>

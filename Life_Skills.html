@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Skills Course - Empowering the Nation</title>
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d3748;
+            --accent-orange: #0199ff;
+            --accent-green: #38a169;
+            --text-light: #ffffff;
+            --text-dark: #ffffff;
+            --text-gray: #cccccc;
+            --discount-red: #e53e3e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: #000000;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .nav {
+            background: var(--secondary-blue);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent-orange);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .course-header {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            border: 1px solid #333;
+        }
+
+        .course-title {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .course-content {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            border: 1px solid #333;
+        }
+
+        .content-section {
+            margin-bottom: 2rem;
+        }
+
+        .content-section h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .content-section ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .content-section li {
+            margin-bottom: 0.5rem;
+            color: var(--text-gray);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-category {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-orange);
+            border: 1px solid #444;
+        }
+
+        .skill-category h4 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .benefits-list {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-green);
+            border: 1px solid #444;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .nav-button {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .nav-button:hover {
+            background: var(--secondary-blue);
+        }
+
+        .footer {
+            background: var(--primary-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Pricing Section Dark Theme */
+        .pricing-section {
+            background: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .pricing-card {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .pricing-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .price-original {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            text-decoration: line-through;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-discounted {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .discount-badge {
+            background: var(--discount-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .discount-conditions {
+            text-align: left;
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #444;
+        }
+
+        .discount-conditions h4 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .discount-conditions ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .discount-conditions li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .enroll-button {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .enroll-button:hover {
+            background: #0178cc;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .course-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+       <div class="logo-container">
+    <div class="logo">
+        <div class="logo-icon">🎓</div>
+        <div class="logo-text">
+            <span class="logo-main">EMPOWER</span>
+            <span class="logo-subtitle">Empowering the nation</span>
+        </div>
+    </div>
+</div>
+
+<style>
+.logo-container {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #000000, #111111);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.553);
+    border: 1px solid #333333;
+}
+
+.logo-icon {
+    font-size: 3rem;
+    background: #0199ff;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(1, 153, 255, 0.3);
+}
+
+.logo-text {
+    text-align: left;
+}
+
+.logo-main {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    display: block;
+    font-size: 1rem;
+    color: #e2e8f0;
+    margin-top: 0.5rem;
+}
+
+</style>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="Home_page.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="short_courses.html" class="nav-link">Short Courses</a>
+            <a href="six_month_courses.html" class="nav-link">Six Month Courses</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="payment.html" class="nav-link">Payment</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="course-header">
+            <h1 class="course-title">Life Skills Course</h1>
+            <div class="course-meta">
+                <span class="meta-item">6 Months</span>
+                <span class="meta-item">Personal Development</span>
+                <span class="meta-item">Career Preparation</span>
+            </div>
+            <p>Essential personal and professional development skills for career growth and life success</p>
+        </div>
+        
+        <!-- Pricing & Discount Section -->
+        <div class="pricing-section">
+            <div class="pricing-card">
+                <h3>Course Pricing</h3>
+                <div class="price-original">R 2,500</div>
+                <div class="price-discounted">R 1,500</div>
+                <div class="discount-badge">40% OFF</div>
+            </div>
+        </div>
+
+        <div class="course-content">
+            <div class="content-section">
+                <h3>Course Overview</h3>
+                <p>This comprehensive life skills course is designed to equip you with essential personal and professional competencies needed for success in both career and personal life. Learn practical skills that enhance employability, improve relationships, and build confidence for lifelong success.</p>
+            </div>
+
+            <div class="content-section">
+                <h3>Core Skill Areas</h3>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Communication Skills</h4>
+                        <ul>
+                            <li>Effective verbal and written communication</li>
+                            <li>Active listening techniques</li>
+                            <li>Public speaking and presentation skills</li>
+                            <li>Conflict resolution and negotiation</li>
+                            <li>Professional email and phone etiquette</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Financial Literacy</h4>
+                        <ul>
+                            <li>Personal budgeting and money management</li>
+                            <li>Banking and savings strategies</li>
+                            <li>Understanding credit and loans</li>
+                            <li>Basic investment principles</li>
+                            <li>Financial goal setting</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Career Development</h4>
+                        <ul>
+                            <li>CV writing and job application skills</li>
+                            <li>Interview preparation and techniques</li>
+                            <li>Professional networking</li>
+                            <li>Workplace ethics and conduct</li>
+                            <li>Career planning and advancement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Personal Management</h4>
+                        <ul>
+                            <li>Time management and organization</li>
+                            <li>Goal setting and achievement</li>
+                            <li>Stress management techniques</li>
+                            <li>Problem-solving and decision making</li>
+                            <li>Self-confidence building</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Digital Literacy</h4>
+                        <ul>
+                            <li>Basic computer skills</li>
+                            <li>Internet and email proficiency</li>
+                            <li>Microsoft Office applications</li>
+                            <li>Online safety and security</li>
+                            <li>Social media for professional use</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Health & Wellness</h4>
+                        <ul>
+                            <li>Basic health and nutrition</li>
+                            <li>Physical fitness fundamentals</li>
+                            <li>Mental health awareness</li>
+                            <li>Healthy relationship building</li>
+                            <li>Work-life balance strategies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Career Opportunities</h3>
+                <ul>
+                    <li>Office Administrator</li>
+                    <li>Customer Service Representative</li>
+                    <li>Retail Supervisor</li>
+                    <li>Team Leader positions</li>
+                    <li>Entry-level management roles</li>
+                    <li>Community Outreach Worker</li>
+                    <li>Various service industry positions</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>Course Benefits</h3>
+                <div class="benefits-list">
+                    <ul>
+                        <li>Increased employability across multiple industries</li>
+                        <li>Improved confidence in professional settings</li>
+                        <li>Better financial management and independence</li>
+                        <li>Enhanced personal relationships</li>
+                        <li>Stronger problem-solving abilities</li>
+                        <li>Certificate of completion for job applications</li>
+                        <li>Ongoing career support and guidance</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Practical Learning Approach</h3>
+                <ul>
+                    <li>Interactive workshops and role-playing exercises</li>
+                    <li>Real-world scenario simulations</li>
+                    <li>Personal development projects</li>
+                    <li>One-on-one coaching sessions</li>
+                    <li>Group discussions and peer learning</li>
+                    <li>Career portfolio development</li>
+                    <li>Mock interviews and assessment centers</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>Who Should Attend</h3>
+                <ul>
+                    <li>School leavers entering the workforce</li>
+                    <li>Individuals seeking career changes</li>
+                    <li>People returning to work after a break</li>
+                    <li>Anyone wanting to improve life management skills</li>
+                    <li>Individuals preparing for leadership roles</li>
+                    <li>Those seeking personal growth and development</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <a href="six_month_courses.html" class="nav-button">← Back to Six Month Courses</a>
+            <a href="Home_page.html" class="nav-button">Back to Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Empowering the Nation. All rights reserved.</p>
+        <p>Johannesburg, South Africa</p>
+    </footer>
+
+    <script>
+        function applyDiscount() {
+            const conditions = [
+                "Early registration (before course start date)",
+                "Group registration (3+ people)", 
+                "Referral from previous student",
+                "Payment in full upfront"
+            ];
+            
+            let metConditions = [];
+            
+            conditions.forEach(condition => {
+                if (confirm(`Do you meet this condition?\n"${condition}"`)) {
+                    metConditions.push(condition);
+                }
+            });
+            
+            if (metConditions.length >= 2) {
+                alert(`🎉 Discount Applied!\n\nYou qualify for the discounted price of R 1,500!\n\nMet conditions:\n${metConditions.join('\n')}\n\nProceeding to enrollment...`);
+                window.location.href = 'enrollment.html?course=life_skills&discount=true';
+            } else {
+                alert(`❌ Discount Not Available\n\nYou need to meet at least 2 conditions for the discount.\nYou only met ${metConditions.length} condition(s).\n\nRegular price: R 2,500`);
+                window.location.href = 'enrollment.html?course=life_skills&discount=false';
+            }
+        }
+    </script>
+</body>
+</html>
